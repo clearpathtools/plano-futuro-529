@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plano Futuro — Simulador de Faculdade nos EUA (529)</title>
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--alt:#f0f4f9;--tx:#111827;--mu:#526071;--bd:#dce3ec;--pr:#0f4c81;--ac:#0d9488;--am:#b45309;--dg:#b91c1c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45}
+header{background:linear-gradient(135deg,#0b3962,#0f4c81 60%,#115e59);color:#fff;padding:22px 18px}
+.w{max-width:1140px;margin:0 auto}
+.hi{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(1.3rem,2.4vw,1.8rem);letter-spacing:-.02em}
+header p{font-size:.9rem;opacity:.9}
+.btn{padding:9px 14px;border-radius:9px;border:1px solid rgba(255,255,255,.3);font-weight:600;font-size:.85rem;cursor:pointer;background:rgba(255,255,255,.15);color:#fff}
+.btn.wh{background:#fff;color:var(--pr);border-color:#fff}
+.btn.ol{background:#fff;color:var(--tx);border-color:var(--bd);width:100%;margin-top:8px}
+main{padding:20px 18px 40px}
+.g{display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:start}
+@media(max-width:900px){.g{grid-template-columns:1fr}}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(17,24,39,.05)}
+.c+.c{margin-top:16px}
+h2{font-size:1rem;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.bg{font-size:.7rem;padding:2px 8px;border-radius:99px;background:#e6f0fa;color:var(--pr);font-weight:600}
+.f{margin-bottom:12px}.f label{display:block;font-size:.82rem;font-weight:600;margin-bottom:4px;color:#243040}
+.h{font-size:.74rem;color:var(--mu);margin-top:3px}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;font-size:.9rem;background:#fff}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
+.pb{padding:7px 4px;border:1px solid var(--bd);border-radius:8px;background:var(--alt);font-size:.78rem;font-weight:600;cursor:pointer}
+.pb.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.k{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px}
+.k .l{font-size:.75rem;color:var(--mu);font-weight:600}.k .v{font-size:1.3rem;font-weight:700;margin:4px 0}.k .s{font-size:.75rem;color:var(--mu)}
+.bar{height:8px;background:var(--alt);border-radius:99px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pr),var(--ac))}
+.note{background:var(--alt);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:.86rem;margin-bottom:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.pill{font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:99px}.ok{background:#e6f6f4;color:#0f766e}.wn{background:#fef3c7;color:var(--am)}.bd{background:#fee2e2;color:var(--dg)}
+.bgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:600px){.bgrid{grid-template-columns:1fr}}
+.bc{border:1px solid var(--bd);border-radius:10px;padding:12px;cursor:pointer;font-size:.82rem}.bc.sel{border-color:var(--pr);background:#f3f8fd}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:9px}
+table{width:100%;border-collapse:collapse;font-size:.82rem;min-width:560px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--bd)}th:first-child,td:first-child{text-align:left}
+thead th{background:var(--alt);font-size:.75rem}tr.fin{background:#eef6fc;font-weight:600}
+svg{width:100%;height:260px;display:block}
+footer{max-width:1140px;margin:0 auto;padding:0 18px 28px;font-size:.76rem;color:var(--mu)}
+</style>
+</head>
+<body>
+<header><div class="w hi"><div><h1>Plano Futuro — Simulador de Faculdade nos EUA (529)</h1><p>Planeje aportes mensais, presentes anuais e reajustes para a universidade americana com inflação educacional e benchmarks reais.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bLink">Copiar Link</button><button class="btn wh" id="bSum">Copiar Resumo</button></div></div></header>
+<main class="w"><div class="g">
+<aside class="c"><h2>Parâmetros <span class="bg">USD ($)</span></h2>
+<div class="f"><label>Nome da criança (opcional)</label><input id="nm" placeholder="Ex.: Sofia, Lucas..."></div>
+<div class="f"><label>Nascimento (mês / ano)</label><div class="r2"><select id="bm"></select><input id="by" type="number" min="2008" max="2026"></div><div class="h" id="hh"></div></div>
+<div class="f"><label>Saldo atual no 529 (USD)</label><input id="ib" type="number" min="0" step="100"></div>
+<div class="f"><label>Aporte mensal inicial (USD)</label><input id="mc" type="number" min="0" step="25"></div>
+<div class="r2"><div class="f"><label>Presentes/ano ($)</label><input id="ag" type="number" min="0" step="100"></div><div class="f"><label>Reajuste anual (%)</label><input id="su" type="number" min="0" max="20" step="0.5"></div></div>
+<div class="f"><label>Retorno anual bruto (%)</label><div class="ps"><button type="button" class="pb" data-r="5">5% Cons.</button><button type="button" class="pb on" data-r="7">7% Mod.</button><button type="button" class="pb" data-r="8">8% Cresc.</button></div><input id="rr" type="number" min="1" max="12" step="0.1"><div class="h">Taxa média de fundo de índice ~0,12% a.a. (líquido: <b id="nr">6,88%</b>)</div></div>
+<div class="f"><label>Inflação educacional anual (%)</label><input id="inf" type="number" min="0" max="10" step="0.1"><div class="h">Padrão 4,0% a.a. (até e durante os 4 anos)</div></div>
+<div class="f"><label>Meta principal (4 anos)</label><select id="bk"><option value="cc">Community College (ref. 4 anos)</option><option value="in" selected>Pública Estadual (In-State, ex.: UT Austin / Texas A&amp;M)</option><option value="out">Pública Fora do Estado (Out-of-State)</option><option value="pr">Privada Sem Fins Lucrativos</option></select></div>
+<button class="btn ol" id="bRes">Restaurar padrões</button>
+</aside>
+<section>
+<div class="kpis">
+<div class="k"><div class="l" id="kl">Saldo projetado aos 18 anos</div><div class="v" id="kp">$0</div><div class="s" id="ks"></div></div>
+<div class="k"><div class="l">Meta (4 anos corrigidos)</div><div class="v" id="kt">$0</div><div class="s" id="kts"></div></div>
+<div class="k"><div class="l">Cobertura do plano</div><div class="v" id="kc">0%</div><div class="bar"><i id="kb" style="width:0%"></i></div></div>
+<div class="k"><div class="l">Aporte mensal p/ 100%</div><div class="v" id="kr">$0/mês</div><div class="s" id="krs"></div></div>
+</div>
+<div class="note" id="gap"></div>
+<div class="c"><h2>Evolução Ano a Ano <span class="bg" id="hb"></span></h2><svg id="svg" viewBox="0 0 720 260"></svg><div class="h" style="margin-top:6px">Azul: total aportado · Verde-água: rendimentos líquidos · Linha tracejada: meta 4 anos.</div></div>
+<div class="c"><h2>Benchmarks dos EUA <span class="bg">College Board 2026–27</span></h2><div class="bgrid" id="bg"></div></div>
+<div class="c"><h2>Tabela Ano a Ano <span class="bg" id="tb"></span></h2><div class="tw"><table><thead><tr><th>Ano</th><th>Idade</th><th>Aporte/mês</th><th>Aportes+pres.</th><th>Total aportado</th><th>Rendimentos</th><th>Saldo final</th></tr></thead><tbody id="tbody"></tbody></table></div></div>
+</section></div></main>
+<footer>Simulação educativa (não é recomendação financeira ou tributária). Custos base 2026–27 (College Board <i>Trends in College Pricing 2026</i>): Community College $22.000/ano; Pública In-State $32.030/ano (ref. UT Austin/Texas A&amp;M ~$32,5k/ano); Out-of-State $52.470/ano; Privada $67.610/ano. Nenhum dado sai do navegador.</footer>
+<script>
+const FEE=0.0012,NOW=new Date(),CY=NOW.getFullYear(),CM=NOW.getMonth()+1;
+const MP=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const BK={cc:{n:"Community College",d:"Ref. 4 anos (2 anos ≈ $44k hoje)",a:22000},in:{n:"Pública Estadual (In-State)",d:"Ex.: UT Austin / Texas A&M (~$32,5k/ano)",a:32030},out:{n:"Pública Out-of-State",d:"Média nacional 4 anos",a:52470},pr:{n:"Privada Sem Fins Lucrativos",d:"Média nacional 4 anos",a:67610}};
+const DEF={nm:"",bm:CM,by:CY-2,ib:0,mc:350,ag:1000,su:3,rr:7,inf:4,bk:"in"};
+const $=id=>document.getElementById(id),fU=v=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(v||0);
+$("bm").innerHTML=MP.map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
+const p=new URLSearchParams(location.search);
+function setS(s){$("nm").value=s.nm;$("bm").value=s.bm;$("by").value=s.by;$("ib").value=s.ib;$("mc").value=s.mc;$("ag").value=s.ag;$("su").value=s.su;$("rr").value=s.rr;$("inf").value=s.inf;$("bk").value=s.bk}
+setS({nm:p.get("n")||DEF.nm,bm:+p.get("bm")||DEF.bm,by:+p.get("by")||DEF.by,ib:p.has("i")?+p.get("i"):DEF.ib,mc:p.has("m")?+p.get("m"):DEF.mc,ag:p.has("g")?+p.get("g"):DEF.ag,su:p.has("s")?+p.get("s"):DEF.su,rr:p.has("r")?+p.get("r"):DEF.rr,inf:p.has("inf")?+p.get("inf"):DEF.inf,bk:BK[p.get("b")]?p.get("b"):DEF.bk});
+const getS=()=>({nm:$("nm").value.trim(),bm:Math.min(12,Math.max(1,+$("bm").value||CM)),by:Math.min(CY,Math.max(2008,+$("by").value||CY-2)),ib:Math.max(0,+$("ib").value||0),mc:Math.max(0,+$("mc").value||0),ag:Math.max(0,+$("ag").value||0),su:Math.max(0,+$("su").value||0),rr:Math.max(0.5,+$("rr").value||7),inf:Math.max(0,+$("inf").value||4),bk:BK[$("bk").value]?$("bk").value:"in"});
+function sim(s,ov){const ey=s.by+18,mt=Math.max(1,(ey-CY)*12+(s.bm-CM)),na=Math.max(0,s.rr/100-FEE),mr=Math.pow(1+na,1/12)-1,st=s.su/100,bm=ov!=null?ov:s.mc;let b=s.ib,tc=s.ib,te=0,cm=CM,cy=CY,yc=0,ye=0,ym=bm,rows=[];for(let m=1;m<=mt;m++){const c=bm*Math.pow(1+st,Math.floor((m-1)/12));if(m===1||cm===1)ym=c;const intr=b*mr;b+=intr+c;tc+=c;te+=intr;yc+=c;ye+=intr;if(m%12===0&&s.ag>0){b+=s.ag;tc+=s.ag;yc+=s.ag}const fin=m===mt;if(cm===12||fin){rows.push({y:cy,age:Math.max(0,cy-s.by-(cm<s.bm?1:0)),m:ym,yc,tc,ye,te,b,fin});yc=ye=0}if(++cm>12){cm=1;cy++}}return{mt,yrs:mt/12,ey,na,b,tc,te,rows}}
+const cost4=(a,inf,yrs)=>[0,1,2,3].reduce((t,k)=>t+a*Math.pow(1+inf/100,yrs+k),0);
+function reqM(s,tg){if(sim(s,0).b>=tg)return 0;let lo=0,hi=25000;for(let i=0;i<36;i++){const mid=(lo+hi)/2;sim(s,mid).b>=tg?hi=mid:lo=mid}return hi}
+function url(s){const q=new URLSearchParams({bm:s.bm,by:s.by,i:s.ib,m:s.mc,g:s.ag,s:s.su,r:s.rr,inf:s.inf,b:s.bk});if(s.nm)q.set("n",s.nm);return location.href.split("?")[0]+"?"+q}
+let last;
+function run(){const s=getS(),r=sim(s),bk=BK[s.bk],tg=cost4(bk.a,s.inf,r.yrs),rm=reqM(s,tg),cv=tg>0?r.b/tg*100:100,df=r.b-tg;
+document.querySelectorAll(".pb").forEach(x=>x.classList.toggle("on",Math.abs(+x.dataset.r-s.rr)<0.05));
+$("nr").textContent=(r.na*100).toFixed(2).replace(".",",")+"%";
+$("hh").textContent=`Entrada prevista aos 18 anos: ${MP[s.bm-1]}/${r.ey} (${r.yrs.toFixed(1).replace(".",",")} anos)`;
+$("kl").textContent=s.nm?`Saldo (${s.nm}, 18a)`:"Saldo projetado aos 18 anos";
+$("kp").textContent=fU(r.b);$("ks").textContent=`Aportes: ${fU(r.tc)} · Juros: ${fU(r.te)}`;
+$("kt").textContent=fU(tg);$("kts").textContent=`${bk.n} · ${r.ey}`;
+$("kc").textContent=cv.toFixed(1).replace(".",",")+"%";$("kb").style.width=Math.min(100,cv)+"%";
+$("kr").textContent=fU(rm)+"/mês";$("krs").textContent=rm-s.mc>0.5?`Faltam ${fU(rm-s.mc)}/mês`:`Folga de ${fU(Math.abs(rm-s.mc))}/mês`;
+$("hb").textContent=`${CY} → ${r.ey}`;$("tb").textContent=r.rows.length+" anos";
+$("gap").innerHTML=df>=0?`<span>O plano supera a meta de <b>${bk.n}</b> em <b>${fU(df)}</b>.</span><span class="pill ok">Meta atingida</span>`:`<span>Lacuna de <b>${fU(Math.abs(df))}</b> para 100% da meta (${bk.n}). Aporte inicial necessário: <b>${fU(rm)}/mês</b>.</span><span class="pill ${cv>=70?"wn":"bd"}">${cv>=70?"Quase lá":"Abaixo"}</span>`;
+const mx=Math.max(tg*1.1,...r.rows.map(x=>x.b*1.1),10000),W=720,H=260,pl=58,pr=18,pt=20,pb=34,pw=W-pl-pr,ph=H-pt-pb,n=r.rows.length,g=4,bw=Math.max(6,(pw-g*(n-1))/Math.max(1,n)),yp=v=>pt+ph-v/mx*ph;
+let sg="";for(let i=0;i<=4;i++){const v=mx/4*i,y=yp(v);sg+=`<line x1="${pl}" y1="${y}" x2="${W-pr}" y2="${y}" stroke="#e2e8f0"/><text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#64748b">$${Math.round(v/1000)}k</text>`}
+r.rows.forEach((x,i)=>{const X=pl+i*(bw+g),hc=Math.max(0,x.tc/mx*ph),he=Math.max(0,x.te/mx*ph);sg+=`<rect x="${X}" y="${pt+ph-hc}" width="${bw}" height="${hc}" fill="#0f4c81"/><rect x="${X}" y="${pt+ph-hc-he}" width="${bw}" height="${he}" fill="#0d9488"/>`;if(n<=10||i%2===0||i===n-1)sg+=`<text x="${X+bw/2}" y="${H-16}" text-anchor="middle" font-size="10" fill="#475569">${x.y}</text><text x="${X+bw/2}" y="${H-4}" text-anchor="middle" font-size="9" fill="#94a3b8">${x.age}a</text>`});
+const ty=yp(tg);sg+=`<line x1="${pl}" y1="${ty}" x2="${W-pr}" y2="${ty}" stroke="#b45309" stroke-width="2" stroke-dasharray="5,4"/><text x="${W-pr}" y="${Math.max(12,ty-5)}" text-anchor="end" font-size="10" font-weight="700" fill="#92400e">Meta: ${fU(tg)}</text>`;
+$("svg").innerHTML=sg;
+$("bg").innerHTML=Object.entries(BK).map(([k,b])=>{const t=cost4(b.a,s.inf,r.yrs),c=t>0?r.b/t*100:100;return`<div class="bc ${s.bk===k?"sel":""}" onclick="document.getElementById('bk').value='${k}';run()"><b>${b.n}</b> <span class="pill ${c>=100?"ok":c>=70?"wn":"bd"}" style="float:right">${Math.round(c)}%</span><div class="h">${b.d} · Hoje: ${fU(b.a)}/ano</div><div style="margin-top:6px">Meta 4 anos: <b>${fU(t)}</b> · Necessário: <b>${fU(reqM(s,t))}/mês</b></div></div>`}).join("");
+$("tbody").innerHTML=r.rows.map(x=>`<tr class="${x.fin?"fin":""}"><td>${x.y}${x.fin?" (entrada)":""}</td><td>${x.age}a</td><td>${fU(x.m)}</td><td>${fU(x.yc)}</td><td>${fU(x.tc)}</td><td>${fU(x.ye)}</td><td><b>${fU(x.b)}</b></td></tr>`).join("");
+last={s,r,bk,tg,rm,cv,df}}
+["nm","bm","by","ib","mc","ag","su","rr","inf","bk"].forEach(id=>$(id).addEventListener("input",run));
+document.querySelectorAll(".pb").forEach(b=>b.onclick=()=>{$("rr").value=b.dataset.r;run()});
+$("bRes").onclick=()=>{setS(DEF);run()};
+$("bLink").onclick=()=>navigator.clipboard.writeText(url(getS())).then(()=>alert("Link copiado!"));
+$("bSum").onclick=()=>{const{s,r,bk,tg,rm,cv}=last;navigator.clipboard.writeText(`Plano Futuro (529)${s.nm?" — "+s.nm:""}\nEntrada: ${MP[s.bm-1]}/${r.ey} | Aporte: ${fU(s.mc)}/mês | Presentes: ${fU(s.ag)}/ano | Reajuste: ${s.su}%\nMeta (${bk.n}): ${fU(tg)} | Saldo projetado: ${fU(r.b)} (${cv.toFixed(1)}%)\nNecessário p/ 100%: ${fU(rm)}/mês\n${url(s)}`).then(()=>alert("Resumo copiado!"))};
+run();
+</script>
+</body>
+</html>
